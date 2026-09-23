@@ -1,0 +1,35 @@
+# Build outputs
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+
+# Visual Studio / Rider
+.vs/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# ClickOnce (anciens dossiers de déploiement obsolètes)
+SET-UP/
+publish/
+
+# Fichiers internes
+.freebuff/
+
+# Verrous Access (base ouverte)
+*.ldb
+*.accdb.bak
+
+# Exports générés par l'application
+*.csv
+
+# Installation caches
+*.-cache
+
+# Clé de signature ClickOnce (héritée du projet d'origine, plus utilisée)
+*.pfx
