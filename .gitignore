@@ -24,6 +24,7 @@ publish/
 # Verrous Access (base ouverte)
 *.ldb
 *.accdb.bak
+*.accdb.backup_*
 
 # Exports générés par l'application
 *.csv

@@ -60,11 +60,11 @@ Public Class add
         InventoryDataGridView.Size = New Size(695, 310)
         Theme.StyleGrid(InventoryDataGridView)
         InventoryDataGridView.ColumnHeadersDefaultCellStyle.BackColor = Theme.ColorHeader
-        InventoryDataGridView.Columns("ItemNumberDataGridViewTextBoxColumn").HeaderText = "N° Article"
-        InventoryDataGridView.Columns("DescriptionDataGridViewTextBoxColumn").HeaderText = "Description"
-        InventoryDataGridView.Columns("QuantityDataGridViewTextBoxColumn").HeaderText = "Quantité"
-        InventoryDataGridView.Columns("UnitPriceDataGridViewTextBoxColumn").HeaderText = "Prix unitaire"
-        InventoryDataGridView.Columns("DATEADDEDDataGridViewTextBoxColumn").HeaderText = "Date"
+        ColByProp("Item Number").HeaderText = "N° Article"
+        ColByProp("Description").HeaderText = "Description"
+        ColByProp("Quantity").HeaderText = "Quantité"
+        ColByProp("Unit Price").HeaderText = "Prix unitaire"
+        ColByProp("DATE ADDED").HeaderText = "Date"
         'Colonne Statut ajoutée visuellement
         Dim statutCol As New DataGridViewTextBoxColumn()
         statutCol.Name = "cStatut"
@@ -320,9 +320,22 @@ Public Class add
         'Badge uniquement sur l'écran de sortie (rlsQty présent) ; absent ici.
     End Sub
 
+    ''' <summary>Retrouve une colonne de la grille par son DataPropertyName (indépendant du nom généré par le Designer).</summary>
+    Private Function ColByProp(propName As String) As DataGridViewColumn
+        For Each c As DataGridViewColumn In InventoryDataGridView.Columns
+            If String.Equals(c.DataPropertyName, propName, StringComparison.OrdinalIgnoreCase) Then
+                Return c
+            End If
+        Next
+        Return Nothing
+    End Function
+
     Private Sub RefreshGridStatus()
-        Dim qtyCol As Integer = InventoryDataGridView.Columns("QuantityDataGridViewTextBoxColumn").Index
-        Dim statutCol As Integer = InventoryDataGridView.Columns("cStatut").Index
+        Dim qtyColObj As DataGridViewColumn = ColByProp("Quantity")
+        Dim statutColObj As DataGridViewColumn = InventoryDataGridView.Columns("cStatut")
+        If qtyColObj Is Nothing OrElse statutColObj Is Nothing Then Return
+        Dim qtyCol As Integer = qtyColObj.Index
+        Dim statutCol As Integer = statutColObj.Index
         For Each r As DataGridViewRow In InventoryDataGridView.Rows
             Dim q As Integer
             Integer.TryParse(If(CStr(r.Cells(qtyCol).Value), "0"), q)

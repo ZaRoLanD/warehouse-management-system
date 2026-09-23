@@ -424,6 +424,7 @@ Public Class Db
         Try
             Using cn As New System.Data.OleDb.OleDbConnection(cs)
                 cn.Open()
+                EnsureHistorySchema(cn)
             End Using
             probeDone = True
             connStrCache = cs
@@ -435,6 +436,57 @@ Public Class Db
             Return Nothing
         End Try
     End Function
+
+    ''' <summary>Garantit que la table HISTORY contient les colonnes attendues par l'application.
+    ''' Les bases d'origine (avant la refonte) n'avaient qu'une colonne ID : on les complète à la volée,
+    ''' sinon chaque Fill() du DataSet échoue avec « no value given for one or more required parameters ».
+    ''' La base est d'abord sauvegardée en .bak si une modification s'avère nécessaire.</summary>
+    Public Shared Sub EnsureHistorySchema(cn As System.Data.OleDb.OleDbConnection)
+        Dim attendues As String()() = New String()() {
+            New String() {"ITEM_NUMBER", "TEXT(50)"},
+            New String() {"DESCRIPTION", "TEXT(255)"},
+            New String() {"QUANTITY", "LONG"},
+            New String() {"UNIT_PRICE", "LONG"},
+            New String() {"DATE_RELEASED", "DATETIME"}}
+
+        Dim existantes As New List(Of String)
+        Try
+            Dim cols As DataTable = cn.GetSchema("Columns", New String() {Nothing, Nothing, "HISTORY", Nothing})
+            For Each r As DataRow In cols.Rows
+                existantes.Add(r("COLUMN_NAME").ToString())
+            Next
+        Catch
+            Return
+        End Try
+
+        Dim manquantes As New List(Of String)
+        For Each a As String() In attendues
+            If Not existantes.Contains(a(0), StringComparer.OrdinalIgnoreCase) Then manquantes.Add(a(0))
+        Next
+        If manquantes.Count = 0 Then Return
+
+        'Sauvegarde de sécurité avant modification du schéma
+        Try
+            Dim dbFile As String = DatabasePath
+            If IO.File.Exists(dbFile) AndAlso Not IO.File.Exists(dbFile & ".bak") Then
+                IO.File.Copy(dbFile, dbFile & ".bak", False)
+            End If
+        Catch
+            'Pas bloquant : on tente quand même la réparation
+        End Try
+
+        For Each a As String() In attendues
+            If Not existantes.Contains(a(0), StringComparer.OrdinalIgnoreCase) Then
+                Try
+                    Using cmd As New System.Data.OleDb.OleDbCommand("ALTER TABLE HISTORY ADD COLUMN [" & a(0) & "] " & a(1), cn)
+                        cmd.ExecuteNonQuery()
+                    End Using
+                Catch
+                    'Déjà créée entre-temps ou droits insuffisants : on continue
+                End Try
+            End If
+        Next
+    End Sub
 
     ''' <summary>Chemin attendu de la base, à côté de l'exécutable.</summary>
     Public Shared ReadOnly Property DatabasePath() As String
