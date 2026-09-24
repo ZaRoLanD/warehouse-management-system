@@ -15,8 +15,9 @@
 7. [Exporter vers Excel (CSV)](#7-exporter-vers-excel-csv)
 8. [Imprimer un rapport](#8-imprimer-un-rapport)
 9. [Se déconnecter / Quitter](#9-se-déconnecter--quitter)
-10. [Règles de gestion à connaître](#10-règles-de-gestion-à-connaître)
-11. [Questions fréquentes et dépannage](#11-questions-fréquentes-et-dépannage)
+10. [Administration et journal d'audit](#10-administration-et-journal-daudit)
+11. [Règles de gestion à connaître](#11-règles-de-gestion-à-connaître)
+12. [Questions fréquentes et dépannage](#12-questions-fréquentes-et-dépannage)
 
 ---
 
@@ -174,17 +175,52 @@ Le rapport contient : le titre, la date/heure d'impression, l'en-tête des colon
 
 ---
 
-## 10. Règles de gestion à connaître
+## 10. Administration et journal d'audit
+
+> 🔐 **Section réservée aux comptes Admin.** Le bouton **Administration** du menu latéral n'est visible que pour eux.
+
+### 10.1 Gérer les utilisateurs (onglet Utilisateurs)
+
+1. Depuis le tableau de bord, cliquez sur **Administration**.
+2. L'onglet **Utilisateurs** liste tous les comptes : login, rôle, statut (Actif/Désactivé), date de création et dernière connexion.
+3. **Créer un utilisateur** : bouton du même nom → saisissez le login, le mot de passe (2 fois, minimum 4 caractères) et le rôle (**Admin** ou **Utilisateur**) dans les petites fenêtres qui s'ouvrent l'une après l'autre.
+4. **Changer le rôle** : sélectionnez une ligne puis cliquez sur **Changer le rôle**.
+5. **Désactiver** coupe l'accès sans supprimer l'historique du compte ; l'utilisateur concerné verra « Compte désactivé » à la connexion. **Activer** rétablit l'accès.
+6. **Réinitialiser le mot de passe** : utile si un utilisateur l'a oublié — il saisit un nouveau mot de passe dans les deux petites fenêtres qui s'ouvrent l'une après l'autre.
+7. Les mots de passe ne sont jamais stockés en clair : **hachage SHA-256 + sel**.
+
+> ⚠️ Impossible de désactiver, rétrograder ou supprimer le **dernier compte Admin actif** — l'application le refuse pour éviter de perdre tout accès administrateur.
+
+### 10.2 Le journal d'audit (onglet Journal)
+
+L'application trace automatiquement **qui a fait quoi, et quand** :
+
+| Action tracée | Exemples |
+|---|---|
+| Connexions | réussie, refusée (mauvais mot de passe), compte désactivé, compte inexistant |
+| Déconnexions | volontaires ou fermeture de l'application |
+| Mouvements de stock | entrée de 10 × « Perceuse », sortie refusée (stock insuffisant)… |
+| Exports CSV | inventaire, historique |
+| Impressions | rapport d'inventaire |
+| Administration | création/modification/suppression d'un compte, réinitialisation de mot de passe |
+
+- Utilisez les filtres (**Utilisateur**, **Action**, **Période**, mot-clé) puis **Filtrer**, ou **Exporter CSV** pour l'archiver.
+- Chaque ligne indique : date/heure, utilisateur, action, détails, fenêtre d'origine et poste (machine).
+
+---
+
+## 11. Règles de gestion à connaître
 
 1. Toute quantité saisie est **validée avant écriture** : invalide = refus, aucune modification.
 2. Une **sortie ne peut jamais dépasser le stock disponible**.
 3. Chaque mouvement validé est **persisté** dans l'historique.
 4. Convention : **+qté = ENTRÉE**, **−qté = SORTIE**.
 5. Statuts : **RUPTURE** (0), **STOCK FAIBLE** (1 à 5), **DISPONIBLE** (6 et plus).
+6. Chaque action est **tracée dans le journal d'audit** (voir section 10).
 
 ---
 
-## 11. Questions fréquentes et dépannage
+## 12. Questions fréquentes et dépannage
 
 **❓ Le message « Le fournisseur 'Microsoft.ACE.OLEDB.12.0' n'est pas inscrit… » s'affiche**
 Il manque le moteur d'accès aux bases Access (ACE), gratuit. Installez **Microsoft Access Database Engine** dans la même architecture que Windows (x64 pour un Windows 64 bits). Si l'installateur refuse car Office 32 bits est présent, lancez `AccessDatabaseEngine.exe /quiet`.

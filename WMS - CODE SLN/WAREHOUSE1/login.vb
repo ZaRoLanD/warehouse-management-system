@@ -27,22 +27,24 @@ Public Class log_in
     End Sub
 
     Private Sub Button1_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles Button1.Click
-        'Identifiants par défaut conservés : admin / admin
-        If TextBox1.Text.Trim().Equals("admin", StringComparison.OrdinalIgnoreCase) AndAlso
-           TextBox2.Text = "admin" Then
-            'Vérifie la base avant d'entrer (fournisseur ACE auto-détecté)
-            Dim dbErr As String = ""
-            If Db.GetConnectionString(dbErr) Is Nothing Then
-                Db.ShowDatabaseError(Me, dbErr)
-                Return
+        Dim err As String = ""
+        Dim user As AppUser = UserStore.Authenticate(TextBox1.Text, TextBox2.Text, err)
+        If user Is Nothing Then
+            If err.Contains("base de données") OrElse err.Contains("base des comptes") OrElse err.Contains("connexion") Then
+                Db.ShowDatabaseError(Me, err)
+            Else
+                MsgBox(err, MsgBoxStyle.Critical Or MsgBoxStyle.OkOnly, "Connexion refusée")
             End If
-            main.Show()
-            Me.Hide()
-        Else
-            MsgBox("Utilisateur ou mot de passe incorrect !", MsgBoxStyle.Critical Or MsgBoxStyle.OkOnly, "Connexion refusée")
+            Audit.Log(TextBox1.Text.Trim(), "CONNEXION REFUSÉE", "Tentative échouée pour « " & TextBox1.Text.Trim() & " »")
             TextBox2.Clear()
             TextBox2.Focus()
+            Return
         End If
+
+        Session.CurrentUser = user
+        Audit.Log("CONNEXION", "Connexion de « " & user.Login & " » (" & user.Role & ")")
+        main.Show()
+        Me.Hide()
     End Sub
 
 End Class

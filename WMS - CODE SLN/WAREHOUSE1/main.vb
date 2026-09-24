@@ -9,6 +9,7 @@
     Private btnNavEntrees As Button
     Private btnNavSorties As Button
     Private btnNavHistorique As Button
+    Private btnNavAdmin As Button
     Private btnNavQuitter As Button
 
     Private cardStock, cardValeur, cardFaible, cardRupture As Panel
@@ -42,6 +43,8 @@
     Private Sub main_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         TimerHorloge = New System.Windows.Forms.Timer()
         BuildUi()
+        lblDeconn.Text = "Connecté : " & Session.CurrentLogin &
+                         If(Session.IsAdmin, "  —  Administrateur", "  —  Utilisateur")
         Theme.EnableDoubleBuffering(Me)
         TimerHorloge.Start()
         RefreshData()
@@ -80,10 +83,12 @@
         btnNavEntrees = MakeNav("   Entrées / Sorties", False)
         btnNavSorties = MakeNav("   Sorties", False)
         btnNavHistorique = MakeNav("   Historique", False)
+        btnNavAdmin = MakeNav("   Administration", False)
+        btnNavAdmin.Visible = Session.IsAdmin
         btnNavQuitter = MakeNav("   Déconnexion", False)
 
         Dim y As Integer = 70
-        For Each b As Button In New Button() {btnNavAccueil, btnNavEntrees, btnNavSorties, btnNavHistorique}
+        For Each b As Button In New Button() {btnNavAccueil, btnNavEntrees, btnNavSorties, btnNavHistorique, btnNavAdmin}
             b.Location = New Point(0, y)
             sidebar.Controls.Add(b)
             y += 48
@@ -221,7 +226,6 @@
         AddHandler listDerniers.ColumnClick, Sub(s, ev) Theme.SortListView(listDerniers, ev.Column, False, False)
 
         lblDeconn = New Label()
-        lblDeconn.Text = "Connecté : admin"
         lblDeconn.Font = Theme.FontBody
         lblDeconn.ForeColor = Theme.ColorTextMuted
         lblDeconn.Location = New Point(24, 634)
@@ -232,6 +236,7 @@
         AddHandler btnNavEntrees.Click, Sub() Navigate("entrees")
         AddHandler btnNavSorties.Click, Sub() Navigate("sorties")
         AddHandler btnNavHistorique.Click, Sub() Navigate("historique")
+        AddHandler btnNavAdmin.Click, Sub() Navigate("admin")
         AddHandler btnNavQuitter.Click, Sub() Logout()
         AddHandler grid.CellClick, Sub(s, ev)
                                        If ev.RowIndex >= 0 Then ShowArticleDetail(ev.RowIndex)
@@ -281,11 +286,18 @@
                 release.Show() : Me.Hide()
             Case "historique"
                 frmHistorique.Show() : Me.Hide()
+            Case "admin"
+                Audit.Log("ADMINISTRATION", "Ouverture de la fenêtre Administration")
+                Using f As New frmAdmin()
+                    f.ShowDialog(Me)
+                End Using
         End Select
     End Sub
 
     Private Sub Logout()
         If MsgBox("Voulez-vous vraiment vous déconnecter ?", MsgBoxStyle.YesNo Or MsgBoxStyle.Question, "Déconnexion") = MsgBoxResult.Yes Then
+            Audit.Log("DÉCONNEXION", "Déconnexion de « " & Session.CurrentLogin & " »")
+            Session.CurrentUser = Nothing
             log_in.Show()
             Me.Close()
         End If
@@ -410,7 +422,10 @@
             End If
         Next
         Dim path As String = Theme.ExportRowsToCsv("Exporter l'inventaire", headers, rows)
-        If path <> "" Then Theme.ShowToast(Me, "Inventaire exporté : " & IO.Path.GetFileName(path), "success")
+        If path <> "" Then
+            Audit.Log("EXPORT CSV", "Inventaire exporté vers " & IO.Path.GetFileName(path))
+            Theme.ShowToast(Me, "Inventaire exporté : " & IO.Path.GetFileName(path), "success")
+        End If
     End Sub
 
     Private Sub ShowPrintPreview()

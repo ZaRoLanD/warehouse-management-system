@@ -21,6 +21,16 @@ Application Windows de **gestion d'entrepôt** (entrées / sorties de stock) ave
 </p>
 
 <p align="center">
+  <b>Administration — gestion des utilisateurs</b><br/>
+  <img src="docs/screenshots/07-administration-comptes.png" width="800" alt="Administration : gestion des utilisateurs"/>
+</p>
+
+<p align="center">
+  <b>Administration — journal d'audit</b><br/>
+  <img src="docs/screenshots/08-journal-audit.png" width="800" alt="Administration : journal d'audit"/>
+</p>
+
+<p align="center">
   <b>Entrées de stock</b><br/>
   <img src="docs/screenshots/03-entrees-de-stock.png" width="800" alt="Entrées de stock"/>
 </p>
@@ -46,11 +56,12 @@ Application Windows de **gestion d'entrepôt** (entrées / sorties de stock) ave
 
 | Écran | Description |
 |---|---|
-| 🔐 **Connexion** | Écran d'accueil moderne — identifiants par défaut : `admin` / `admin` |
+| 🔐 **Connexion** | Écran d'accueil moderne — comptes gérés par l'admin (identifiants par défaut : `admin` / `admin`) |
 | 📊 **Tableau de bord** | 4 cartes KPI (articles en stock, valeur totale, stock faible ≤ 5, ruptures), inventaire complet avec recherche, statut coloré par article, fil des derniers mouvements, horloge |
 | 📥 **Entrées de stock** | Ajout de quantités sur un article, recherche instantanée, journal des mouvements |
 | 📤 **Sorties de stock** | Retrait de quantités avec contrôles stricts (rupture, stock insuffisant), badge d'état du stock en direct |
 | 🕘 **Historique** | Tous les mouvements persistés en base, filtrables par **période**, **type** (entrée/sortie) et **recherche**, avec synthèse entrées/sorties |
+| 👥 **Administration** *(admin)* | Gestion des comptes utilisateurs (création, rôle Admin/Utilisateur, activation/désactivation, réinitialisation de mot de passe) + **journal d'audit** : qui a fait quoi, quand, depuis quelle fenêtre |
 | ⬇️ **Export CSV** | Inventaire et historique exportables vers Excel (compatible FR, protégé contre l'injection de formules) |
 | 🖨️ **Impression** | Aperçu avant impression avec rapport paginé en français |
 
@@ -107,6 +118,14 @@ L'exe est produit dans `bin\Release\`.
 5. **Historique** (sidebar) — cochez *Période*, choisissez le type, tapez un mot-clé, puis **Filtrer**. Bouton **Exporter CSV** pour Excel.
 6. **Exporter / Imprimer** (tableau de bord) — export CSV de l'inventaire courant ou rapport imprimable.
 7. **Déconnexion** — retour à l'écran de connexion.
+
+### Rôles & administration *(réservé aux admins)*
+
+- Le bouton **Administration** n'apparaît que pour les comptes **Admin**.
+- **Onglet Utilisateurs** : créer un compte (login, mot de passe, rôle), activer/désactiver un accès, réinitialiser un mot de passe. Les mots de passe sont stockés **hachés** (SHA-256 + sel), jamais en clair.
+- **Onglet Journal d'audit** : trace horodatée de toutes les actions — connexions (réussies ou refusées), déconnexions, entrées/sorties de stock, exports CSV, impressions, actions d'administration. Filtres par utilisateur, action, période et mot-clé, export CSV.
+- Un compte **désactivé** ne peut plus se connecter (« Compte désactivé »).
+- Impossible de désactiver ou supprimer le **dernier admin** actif (verrou de sécurité).
 
 ### Règles de gestion
 

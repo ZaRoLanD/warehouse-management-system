@@ -273,6 +273,7 @@
 
         If savedOk Then
             main.RecordMovement("SORTIE", Item_NumberTextBox.Text, DescriptionTextBox.Text, rlsQtyValue)
+            Audit.Log("SORTIE STOCK", "-" & rlsQtyValue & " × « " & Item_NumberTextBox.Text & " » (" & DescriptionTextBox.Text & ")")
             Dim itm As New ListViewItem(New String() {"SORTIE", Item_NumberTextBox.Text, DescriptionTextBox.Text,
                                                       "-" & rlsQtyValue.ToString(), Unit_PriceTextBox.Text,
                                                       Date.Today.ToShortDateString()})
@@ -372,6 +373,7 @@
             Next
             rows.Add(arr)
         Next
+        Audit.Log("IMPRESSION", "Aperçu du journal des sorties (" & ListView1.Items.Count & " ligne(s))")
         prntpreview.SetData("Journal des sorties", rows)
         prntpreview.Show()
     End Sub

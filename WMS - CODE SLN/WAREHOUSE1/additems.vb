@@ -260,6 +260,7 @@ Public Class add
 
         If savedOk Then
             main.RecordMovement("ENTRÉE", Item_NumberTextBox.Text, DescriptionTextBox.Text, addQtyValue)
+            Audit.Log("ENTRÉE STOCK", "+" & addQtyValue & " × « " & Item_NumberTextBox.Text & " » (" & DescriptionTextBox.Text & ")")
             Dim itm As New ListViewItem(New String() {"ENTRÉE", Item_NumberTextBox.Text, DescriptionTextBox.Text,
                                                       "+" & addQtyValue.ToString(), Unit_PriceTextBox.Text,
                                                       Date.Today.ToShortDateString()})
@@ -366,6 +367,7 @@ Public Class add
             Next
             rows.Add(arr)
         Next
+        Audit.Log("IMPRESSION", "Aperçu du journal des entrées (" & ListView1.Items.Count & " ligne(s))")
         prntpreview.SetData("Journal des entrées", rows)
         prntpreview.Show()
     End Sub

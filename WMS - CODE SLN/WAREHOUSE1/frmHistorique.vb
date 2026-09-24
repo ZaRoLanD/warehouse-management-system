@@ -231,7 +231,10 @@
             End If
         Next
         Dim path As String = Theme.ExportRowsToCsv("Historique des mouvements", headers, rows)
-        If path <> "" Then Theme.ShowToast(Me, "Historique exporté : " & IO.Path.GetFileName(path), "success")
+        If path <> "" Then
+            Audit.Log("EXPORT CSV", "Historique exporté vers " & IO.Path.GetFileName(path))
+            Theme.ShowToast(Me, "Historique exporté : " & IO.Path.GetFileName(path), "success")
+        End If
     End Sub
 
 End Class
