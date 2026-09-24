@@ -45,7 +45,7 @@ Partial Class prntpreview
         Me.LinkLabel1.Size = New System.Drawing.Size(40, 13)
         Me.LinkLabel1.TabIndex = 1
         Me.LinkLabel1.TabStop = True
-        Me.LinkLabel1.Text = "PRINT"
+        Me.LinkLabel1.Text = "IMPRIMER"
         '
         'Label1
         '
@@ -54,7 +54,7 @@ Partial Class prntpreview
         Me.Label1.Name = "Label1"
         Me.Label1.Size = New System.Drawing.Size(501, 13)
         Me.Label1.TabIndex = 2
-        Me.Label1.Text = "Name and Signature of Staff: ____________________________________________________" & _
+        Me.Label1.Text = "Nom et signature de l'agent : ___________________________________________________" & _
     "_______"
         '
         'prntpreview
@@ -68,7 +68,7 @@ Partial Class prntpreview
         Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
         Me.Name = "prntpreview"
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
-        Me.Text = "PRINT PREVIEW"
+        Me.Text = "APERÇU AVANT IMPRESSION"
         Me.ResumeLayout(False)
         Me.PerformLayout()
 

@@ -83,7 +83,7 @@ Partial Class release
         IDLabel.Name = "IDLabel"
         IDLabel.Size = New System.Drawing.Size(24, 13)
         IDLabel.TabIndex = 8
-        IDLabel.Text = "ID:"
+        IDLabel.Text = "ID :"
         '
         'Item_NumberLabel
         '
@@ -93,7 +93,7 @@ Partial Class release
         Item_NumberLabel.Name = "Item_NumberLabel"
         Item_NumberLabel.Size = New System.Drawing.Size(82, 13)
         Item_NumberLabel.TabIndex = 10
-        Item_NumberLabel.Text = "Item Number:"
+        Item_NumberLabel.Text = "N° Article :"
         '
         'DescriptionLabel
         '
@@ -103,7 +103,7 @@ Partial Class release
         DescriptionLabel.Name = "DescriptionLabel"
         DescriptionLabel.Size = New System.Drawing.Size(75, 13)
         DescriptionLabel.TabIndex = 12
-        DescriptionLabel.Text = "Description:"
+        DescriptionLabel.Text = "Description :"
         '
         'QuantityLabel
         '
@@ -113,7 +113,7 @@ Partial Class release
         QuantityLabel.Name = "QuantityLabel"
         QuantityLabel.Size = New System.Drawing.Size(58, 13)
         QuantityLabel.TabIndex = 14
-        QuantityLabel.Text = "Quantity:"
+        QuantityLabel.Text = "Quantité :"
         '
         'Unit_PriceLabel
         '
@@ -123,7 +123,7 @@ Partial Class release
         Unit_PriceLabel.Name = "Unit_PriceLabel"
         Unit_PriceLabel.Size = New System.Drawing.Size(67, 13)
         Unit_PriceLabel.TabIndex = 16
-        Unit_PriceLabel.Text = "Unit Price:"
+        Unit_PriceLabel.Text = "Prix unitaire :"
         '
         'DATE_ADDEDLabel
         '
@@ -133,7 +133,7 @@ Partial Class release
         DATE_ADDEDLabel.Name = "DATE_ADDEDLabel"
         DATE_ADDEDLabel.Size = New System.Drawing.Size(91, 13)
         DATE_ADDEDLabel.TabIndex = 18
-        DATE_ADDEDLabel.Text = "DATE ADDED:"
+        DATE_ADDEDLabel.Text = "DATE D'AJOUT :"
         '
         'Label1
         '
@@ -143,7 +143,8 @@ Partial Class release
         Me.Label1.Name = "Label1"
         Me.Label1.Size = New System.Drawing.Size(117, 16)
         Me.Label1.TabIndex = 0
-        Me.Label1.Text = "ITEM NUMBER:"
+        Me.Label1.Text = "N° Article :"
+        Me.Label1.Visible = False
         '
         'textSearch
         '
@@ -161,7 +162,7 @@ Partial Class release
         Me.Button1.Name = "Button1"
         Me.Button1.Size = New System.Drawing.Size(87, 24)
         Me.Button1.TabIndex = 2
-        Me.Button1.Text = "SEARCH"
+        Me.Button1.Text = "Effacer"
         Me.Button1.UseVisualStyleBackColor = False
         '
         'Label2
@@ -172,7 +173,8 @@ Partial Class release
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(89, 16)
         Me.Label2.TabIndex = 3
-        Me.Label2.Text = "QUANTITY:"
+        Me.Label2.Text = "Quantité :"
+        Me.Label2.Visible = False
         '
         'rlsQty
         '
@@ -190,7 +192,7 @@ Partial Class release
         Me.Button2.Name = "Button2"
         Me.Button2.Size = New System.Drawing.Size(87, 23)
         Me.Button2.TabIndex = 5
-        Me.Button2.Text = "RELEASE"
+        Me.Button2.Text = "RETIRER DU STOCK"
         Me.Button2.UseVisualStyleBackColor = False
         '
         'WarehouseDataSet
@@ -323,7 +325,7 @@ Partial Class release
         Me.Button3.Name = "Button3"
         Me.Button3.Size = New System.Drawing.Size(120, 43)
         Me.Button3.TabIndex = 20
-        Me.Button3.Text = "MAIN"
+        Me.Button3.Text = "RETOUR"
         Me.Button3.UseVisualStyleBackColor = False
         '
         'ListView1
@@ -344,7 +346,7 @@ Partial Class release
         Me.daaate.Name = "daaate"
         Me.daaate.Size = New System.Drawing.Size(72, 25)
         Me.daaate.TabIndex = 25
-        Me.daaate.Text = "DATE"
+        Me.daaate.Text = "Date"
         '
         'time
         '
@@ -354,7 +356,7 @@ Partial Class release
         Me.time.Name = "time"
         Me.time.Size = New System.Drawing.Size(66, 25)
         Me.time.TabIndex = 24
-        Me.time.Text = "TIME"
+        Me.time.Text = "Heure"
         '
         'Timer1
         '
@@ -368,7 +370,7 @@ Partial Class release
         Me.printprvw.Name = "printprvw"
         Me.printprvw.Size = New System.Drawing.Size(263, 50)
         Me.printprvw.TabIndex = 26
-        Me.printprvw.Text = "PRINT/SAVE TRANSACTION"
+        Me.printprvw.Text = "Aperçu / Impression"
         Me.printprvw.UseVisualStyleBackColor = False
         '
         'category
@@ -423,7 +425,7 @@ Partial Class release
         Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
         Me.Name = "release"
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
-        Me.Text = "RELEASE ITEMS"
+        Me.Text = "Sorties de stock"
         CType(Me.WarehouseDataSet, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.InventoryBindingSource, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.HISTORYBindingSource, System.ComponentModel.ISupportInitialize).EndInit()

@@ -44,7 +44,7 @@ Partial Class log_in
         Me.Button1.Name = "Button1"
         Me.Button1.Size = New System.Drawing.Size(152, 39)
         Me.Button1.TabIndex = 0
-        Me.Button1.Text = "LOG-IN"
+        Me.Button1.Text = "SE CONNECTER"
         Me.Button1.UseVisualStyleBackColor = False
         '
         'Label1
@@ -55,7 +55,7 @@ Partial Class log_in
         Me.Label1.Name = "Label1"
         Me.Label1.Size = New System.Drawing.Size(239, 42)
         Me.Label1.TabIndex = 1
-        Me.Label1.Text = "HANDYMAN"
+        Me.Label1.Text = "WAREHOUSE"
         Me.Label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
         Me.Label1.UseWaitCursor = True
         '
@@ -77,7 +77,7 @@ Partial Class log_in
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(219, 42)
         Me.Label2.TabIndex = 3
-        Me.Label2.Text = "Warehouse"
+        Me.Label2.Text = "Gestion d'entrepôt"
         '
         'TextBox1
         '
@@ -104,7 +104,7 @@ Partial Class log_in
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(107, 20)
         Me.Label3.TabIndex = 6
-        Me.Label3.Text = "Username:"
+        Me.Label3.Text = "Utilisateur :"
         '
         'Label4
         '
@@ -114,7 +114,7 @@ Partial Class log_in
         Me.Label4.Name = "Label4"
         Me.Label4.Size = New System.Drawing.Size(102, 20)
         Me.Label4.TabIndex = 7
-        Me.Label4.Text = "Password:"
+        Me.Label4.Text = "Mot de passe :"
         '
         'Label5
         '
@@ -123,7 +123,7 @@ Partial Class log_in
         Me.Label5.Name = "Label5"
         Me.Label5.Size = New System.Drawing.Size(170, 13)
         Me.Label5.TabIndex = 8
-        Me.Label5.Text = "Brought To You By - code-projects"
+        Me.Label5.Text = "Application moderne de gestion de stock"
         '
         'log_in
         '
@@ -143,7 +143,7 @@ Partial Class log_in
         Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
         Me.Name = "log_in"
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
-        Me.Text = "LOG IN"
+        Me.Text = "Connexion"
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()

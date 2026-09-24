@@ -98,7 +98,7 @@ Partial Class add
         IDLabel.Name = "IDLabel"
         IDLabel.Size = New System.Drawing.Size(24, 16)
         IDLabel.TabIndex = 5
-        IDLabel.Text = "ID:"
+        IDLabel.Text = "ID :"
         '
         'Item_NumberLabel
         '
@@ -108,7 +108,7 @@ Partial Class add
         Item_NumberLabel.Name = "Item_NumberLabel"
         Item_NumberLabel.Size = New System.Drawing.Size(87, 16)
         Item_NumberLabel.TabIndex = 7
-        Item_NumberLabel.Text = "Item Number:"
+        Item_NumberLabel.Text = "N° Article :"
         '
         'DescriptionLabel
         '
@@ -118,7 +118,7 @@ Partial Class add
         DescriptionLabel.Name = "DescriptionLabel"
         DescriptionLabel.Size = New System.Drawing.Size(79, 16)
         DescriptionLabel.TabIndex = 9
-        DescriptionLabel.Text = "Description:"
+        DescriptionLabel.Text = "Description :"
         '
         'QuantityLabel
         '
@@ -128,7 +128,7 @@ Partial Class add
         QuantityLabel.Name = "QuantityLabel"
         QuantityLabel.Size = New System.Drawing.Size(115, 16)
         QuantityLabel.TabIndex = 11
-        QuantityLabel.Text = "Updated Quantity:"
+        QuantityLabel.Text = "Quantité mise à jour :"
         '
         'Unit_PriceLabel
         '
@@ -138,7 +138,7 @@ Partial Class add
         Unit_PriceLabel.Name = "Unit_PriceLabel"
         Unit_PriceLabel.Size = New System.Drawing.Size(68, 16)
         Unit_PriceLabel.TabIndex = 13
-        Unit_PriceLabel.Text = "Unit Price:"
+        Unit_PriceLabel.Text = "Prix unitaire :"
         '
         'DATE_ADDEDLabel
         '
@@ -148,7 +148,7 @@ Partial Class add
         DATE_ADDEDLabel.Name = "DATE_ADDEDLabel"
         DATE_ADDEDLabel.Size = New System.Drawing.Size(117, 16)
         DATE_ADDEDLabel.TabIndex = 15
-        DATE_ADDEDLabel.Text = "DATE UPDATED:"
+        DATE_ADDEDLabel.Text = "DATE DE MISE À JOUR :"
         '
         'Button1
         '
@@ -160,7 +160,7 @@ Partial Class add
         Me.Button1.Name = "Button1"
         Me.Button1.Size = New System.Drawing.Size(100, 28)
         Me.Button1.TabIndex = 0
-        Me.Button1.Text = "SEARCH"
+        Me.Button1.Text = "Effacer"
         Me.Button1.UseVisualStyleBackColor = False
         '
         'Label1
@@ -171,7 +171,8 @@ Partial Class add
         Me.Label1.Name = "Label1"
         Me.Label1.Size = New System.Drawing.Size(99, 16)
         Me.Label1.TabIndex = 1
-        Me.Label1.Text = "SEARCH ITEM"
+        Me.Label1.Text = "RECHERCHE"
+        Me.Label1.Visible = False
         '
         'textSearch
         '
@@ -217,6 +218,7 @@ Partial Class add
         Me.InventoryBindingNavigator.Name = "InventoryBindingNavigator"
         Me.InventoryBindingNavigator.PositionItem = Me.BindingNavigatorPositionItem
         Me.InventoryBindingNavigator.Size = New System.Drawing.Size(1158, 25)
+        Me.InventoryBindingNavigator.Visible = False
         Me.InventoryBindingNavigator.TabIndex = 3
         Me.InventoryBindingNavigator.Text = "BindingNavigator1"
         '
@@ -227,14 +229,14 @@ Partial Class add
         Me.BindingNavigatorAddNewItem.Name = "BindingNavigatorAddNewItem"
         Me.BindingNavigatorAddNewItem.RightToLeftAutoMirrorImage = True
         Me.BindingNavigatorAddNewItem.Size = New System.Drawing.Size(23, 22)
-        Me.BindingNavigatorAddNewItem.Text = "Add new"
+        Me.BindingNavigatorAddNewItem.Text = "Ajouter"
         '
         'BindingNavigatorCountItem
         '
         Me.BindingNavigatorCountItem.Name = "BindingNavigatorCountItem"
         Me.BindingNavigatorCountItem.Size = New System.Drawing.Size(35, 22)
-        Me.BindingNavigatorCountItem.Text = "of {0}"
-        Me.BindingNavigatorCountItem.ToolTipText = "Total number of items"
+        Me.BindingNavigatorCountItem.Text = "sur {0}"
+        Me.BindingNavigatorCountItem.ToolTipText = "Nombre total d'éléments"
         '
         'BindingNavigatorDeleteItem
         '
@@ -243,7 +245,7 @@ Partial Class add
         Me.BindingNavigatorDeleteItem.Name = "BindingNavigatorDeleteItem"
         Me.BindingNavigatorDeleteItem.RightToLeftAutoMirrorImage = True
         Me.BindingNavigatorDeleteItem.Size = New System.Drawing.Size(23, 22)
-        Me.BindingNavigatorDeleteItem.Text = "Delete"
+        Me.BindingNavigatorDeleteItem.Text = "Supprimer"
         '
         'BindingNavigatorMoveFirstItem
         '
@@ -252,7 +254,7 @@ Partial Class add
         Me.BindingNavigatorMoveFirstItem.Name = "BindingNavigatorMoveFirstItem"
         Me.BindingNavigatorMoveFirstItem.RightToLeftAutoMirrorImage = True
         Me.BindingNavigatorMoveFirstItem.Size = New System.Drawing.Size(23, 22)
-        Me.BindingNavigatorMoveFirstItem.Text = "Move first"
+        Me.BindingNavigatorMoveFirstItem.Text = "Premier"
         '
         'BindingNavigatorMovePreviousItem
         '
@@ -261,7 +263,7 @@ Partial Class add
         Me.BindingNavigatorMovePreviousItem.Name = "BindingNavigatorMovePreviousItem"
         Me.BindingNavigatorMovePreviousItem.RightToLeftAutoMirrorImage = True
         Me.BindingNavigatorMovePreviousItem.Size = New System.Drawing.Size(23, 22)
-        Me.BindingNavigatorMovePreviousItem.Text = "Move previous"
+        Me.BindingNavigatorMovePreviousItem.Text = "Précédent"
         '
         'BindingNavigatorSeparator
         '
@@ -275,7 +277,7 @@ Partial Class add
         Me.BindingNavigatorPositionItem.Name = "BindingNavigatorPositionItem"
         Me.BindingNavigatorPositionItem.Size = New System.Drawing.Size(65, 23)
         Me.BindingNavigatorPositionItem.Text = "0"
-        Me.BindingNavigatorPositionItem.ToolTipText = "Current position"
+        Me.BindingNavigatorPositionItem.ToolTipText = "Position actuelle"
         '
         'BindingNavigatorSeparator1
         '
@@ -289,7 +291,7 @@ Partial Class add
         Me.BindingNavigatorMoveNextItem.Name = "BindingNavigatorMoveNextItem"
         Me.BindingNavigatorMoveNextItem.RightToLeftAutoMirrorImage = True
         Me.BindingNavigatorMoveNextItem.Size = New System.Drawing.Size(23, 22)
-        Me.BindingNavigatorMoveNextItem.Text = "Move next"
+        Me.BindingNavigatorMoveNextItem.Text = "Suivant"
         '
         'BindingNavigatorMoveLastItem
         '
@@ -298,7 +300,7 @@ Partial Class add
         Me.BindingNavigatorMoveLastItem.Name = "BindingNavigatorMoveLastItem"
         Me.BindingNavigatorMoveLastItem.RightToLeftAutoMirrorImage = True
         Me.BindingNavigatorMoveLastItem.Size = New System.Drawing.Size(23, 22)
-        Me.BindingNavigatorMoveLastItem.Text = "Move last"
+        Me.BindingNavigatorMoveLastItem.Text = "Dernier"
         '
         'BindingNavigatorSeparator2
         '
@@ -311,7 +313,7 @@ Partial Class add
         Me.InventoryBindingNavigatorSaveItem.Image = CType(resources.GetObject("InventoryBindingNavigatorSaveItem.Image"), System.Drawing.Image)
         Me.InventoryBindingNavigatorSaveItem.Name = "InventoryBindingNavigatorSaveItem"
         Me.InventoryBindingNavigatorSaveItem.Size = New System.Drawing.Size(23, 22)
-        Me.InventoryBindingNavigatorSaveItem.Text = "Save Data"
+        Me.InventoryBindingNavigatorSaveItem.Text = "Enregistrer"
         '
         'InventoryDataGridView
         '
@@ -438,7 +440,8 @@ Partial Class add
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(89, 16)
         Me.Label2.TabIndex = 19
-        Me.Label2.Text = "QUANTITY:"
+        Me.Label2.Text = "Quantité :"
+        Me.Label2.Visible = False
         '
         'category
         '
@@ -478,7 +481,7 @@ Partial Class add
         Me.time.Name = "time"
         Me.time.Size = New System.Drawing.Size(66, 25)
         Me.time.TabIndex = 22
-        Me.time.Text = "TIME"
+        Me.time.Text = "Heure"
         '
         'Timer1
         '
@@ -492,7 +495,7 @@ Partial Class add
         Me.daaate.Name = "daaate"
         Me.daaate.Size = New System.Drawing.Size(72, 25)
         Me.daaate.TabIndex = 23
-        Me.daaate.Text = "DATE"
+        Me.daaate.Text = "Date"
         '
         'printprvw
         '
@@ -504,7 +507,7 @@ Partial Class add
         Me.printprvw.Name = "printprvw"
         Me.printprvw.Size = New System.Drawing.Size(413, 36)
         Me.printprvw.TabIndex = 24
-        Me.printprvw.Text = "PRINT/SAVE TRANSACTION"
+        Me.printprvw.Text = "Aperçu / Impression"
         Me.printprvw.UseVisualStyleBackColor = False
         '
         'Button2
@@ -517,7 +520,7 @@ Partial Class add
         Me.Button2.Name = "Button2"
         Me.Button2.Size = New System.Drawing.Size(116, 48)
         Me.Button2.TabIndex = 25
-        Me.Button2.Text = "UPDATE QUANTITY"
+        Me.Button2.Text = "AJOUTER AU STOCK"
         Me.Button2.UseVisualStyleBackColor = False
         '
         'Button3
@@ -530,7 +533,7 @@ Partial Class add
         Me.Button3.Name = "Button3"
         Me.Button3.Size = New System.Drawing.Size(160, 53)
         Me.Button3.TabIndex = 26
-        Me.Button3.Text = "MAIN"
+        Me.Button3.Text = "RETOUR"
         Me.Button3.UseVisualStyleBackColor = False
         '
         'Button4
@@ -543,7 +546,7 @@ Partial Class add
         Me.Button4.Name = "Button4"
         Me.Button4.Size = New System.Drawing.Size(100, 28)
         Me.Button4.TabIndex = 27
-        Me.Button4.Text = "ADD"
+        Me.Button4.Text = "ACTUALISER"
         Me.Button4.UseVisualStyleBackColor = False
         '
         'add
@@ -584,7 +587,7 @@ Partial Class add
         Me.Margin = New System.Windows.Forms.Padding(4)
         Me.Name = "add"
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
-        Me.Text = "x"
+        Me.Text = "Entrées de stock"
         CType(Me.WarehouseDataSet, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.InventoryBindingSource, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.InventoryBindingNavigator, System.ComponentModel.ISupportInitialize).EndInit()
