@@ -84,6 +84,7 @@ Partial Class release
         IDLabel.Size = New System.Drawing.Size(24, 13)
         IDLabel.TabIndex = 8
         IDLabel.Text = "ID :"
+        IDLabel.Visible = False
         '
         'Item_NumberLabel
         '
@@ -94,6 +95,7 @@ Partial Class release
         Item_NumberLabel.Size = New System.Drawing.Size(82, 13)
         Item_NumberLabel.TabIndex = 10
         Item_NumberLabel.Text = "N° Article :"
+        Item_NumberLabel.Visible = False
         '
         'DescriptionLabel
         '
@@ -104,6 +106,7 @@ Partial Class release
         DescriptionLabel.Size = New System.Drawing.Size(75, 13)
         DescriptionLabel.TabIndex = 12
         DescriptionLabel.Text = "Description :"
+        DescriptionLabel.Visible = False
         '
         'QuantityLabel
         '
@@ -114,6 +117,7 @@ Partial Class release
         QuantityLabel.Size = New System.Drawing.Size(58, 13)
         QuantityLabel.TabIndex = 14
         QuantityLabel.Text = "Quantité :"
+        QuantityLabel.Visible = False
         '
         'Unit_PriceLabel
         '
@@ -124,6 +128,7 @@ Partial Class release
         Unit_PriceLabel.Size = New System.Drawing.Size(67, 13)
         Unit_PriceLabel.TabIndex = 16
         Unit_PriceLabel.Text = "Prix unitaire :"
+        Unit_PriceLabel.Visible = False
         '
         'DATE_ADDEDLabel
         '
@@ -134,6 +139,7 @@ Partial Class release
         DATE_ADDEDLabel.Size = New System.Drawing.Size(91, 13)
         DATE_ADDEDLabel.TabIndex = 18
         DATE_ADDEDLabel.Text = "DATE D'AJOUT :"
+        DATE_ADDEDLabel.Visible = False
         '
         'Label1
         '
