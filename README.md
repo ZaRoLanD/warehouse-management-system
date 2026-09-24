@@ -4,6 +4,8 @@ Application Windows de **gestion d'entrepôt** (entrées / sorties de stock) ave
 
 ![.NET](https://img.shields.io/badge/.NET%20Framework-4.8-blue) ![Langage](https://img.shields.io/badge/Langage-VB.NET-purple) ![Base](https://img.shields.io/badge/Base-Access%20(.accdb)-green)
 
+> 📘 **[Manuel utilisateur complet](docs/MANUEL-UTILISATEUR.md)** — guide pas à pas illustré (également disponible en [PDF](docs/MANUEL-UTILISATEUR.pdf)).
+
 ---
 
 ## 📸 Captures d'écran
