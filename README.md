@@ -6,6 +6,40 @@ Application Windows de **gestion d'entrepôt** (entrées / sorties de stock) ave
 
 ---
 
+## 📸 Captures d'écran
+
+<p align="center">
+  <b>Connexion</b><br/>
+  <img src="docs/screenshots/01-connexion.png" width="420" alt="Écran de connexion"/>
+</p>
+
+<p align="center">
+  <b>Tableau de bord</b><br/>
+  <img src="docs/screenshots/02-tableau-de-bord.png" width="800" alt="Tableau de bord"/>
+</p>
+
+<p align="center">
+  <b>Entrées de stock</b><br/>
+  <img src="docs/screenshots/03-entrees-de-stock.png" width="800" alt="Entrées de stock"/>
+</p>
+
+<p align="center">
+  <b>Sorties de stock</b><br/>
+  <img src="docs/screenshots/05-sorties-de-stock.png" width="800" alt="Sorties de stock"/>
+</p>
+
+<p align="center">
+  <b>Historique des mouvements</b><br/>
+  <img src="docs/screenshots/06-historique.png" width="760" alt="Historique des mouvements"/>
+</p>
+
+<p align="center">
+  <b>Aperçu avant impression</b><br/>
+  <img src="docs/screenshots/04-apercu-impression.png" width="640" alt="Aperçu avant impression"/>
+</p>
+
+---
+
 ## ✨ Fonctionnalités
 
 | Écran | Description |

@@ -36,6 +36,7 @@ Partial Class release
         Me.Label2 = New System.Windows.Forms.Label()
         Me.rlsQty = New System.Windows.Forms.TextBox()
         Me.Button2 = New System.Windows.Forms.Button()
+        Me.StockBadgeLabel = New System.Windows.Forms.Label()
         Me.WarehouseDataSet = New WindowsApplication1.warehouseDataSet()
         Me.InventoryBindingSource = New System.Windows.Forms.BindingSource(Me.components)
         Me.InventoryTableAdapter = New WindowsApplication1.warehouseDataSetTableAdapters.inventoryTableAdapter()
